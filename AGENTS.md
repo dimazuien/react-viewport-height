@@ -8,8 +8,6 @@ Before making non-trivial changes, read `CONTRIBUTING.md` and the files near the
 
 - Prefer repository conventions and nearby examples over generic patterns.
 - Treat `.agents/skills/*` and `.claude/skills/*` as generic guidance. If a skill example conflicts with repository conventions, existing dependencies, or nearby patterns, adapt it instead of copying it literally.
-- Keep `README.md` user-facing, `CONTRIBUTING.md` contributor-facing, and this file AI-facing. Do not copy large chunks between them.
-- If the documents drift out of sync, treat `CONTRIBUTING.md` as the source of truth for contributor workflow and coding conventions. Then update the other docs to match.
 - The package's exports, peer dependency ranges, and published files are its public contract. Unless the task asks for an API change, keep them as they are. A change to them updates `README.md` and `docs/index.md`, and its commit type follows `CONTRIBUTING.md` → "Versioning and Publishing".
 
 ## Repository-specific Implementation Rules
