@@ -29,6 +29,7 @@ src/
 ├── index.ts               # Public exports
 ├── useVH.ts               # The hook
 └── useVH.test.tsx         # Its tests
+test/ssr.test.ts           # The SSR import test, run against the build
 docs/index.md              # The user documentation
 .agents/skills/            # The agent skills, which AGENTS.md lists
 ```
@@ -39,6 +40,7 @@ docs/index.md              # The user documentation
 | --- | --- |
 | `pnpm build` | Builds `dist/` with tsdown and checks the package with publint and arethetypeswrong. |
 | `pnpm build:watch` | Rebuilds on every change. |
+| `pnpm size` | Checks the built package against its size limit. Run `pnpm build` first. |
 | `pnpm typecheck` | Type-checks the repository. |
 | `pnpm typecheck:watch` | Type-checks on every change. |
 | `pnpm lint` | Runs ESLint and fixes what it can. |
@@ -47,6 +49,7 @@ docs/index.md              # The user documentation
 | `pnpm format` | Formats the repository with Prettier. |
 | `pnpm test` | Runs the tests once. |
 | `pnpm test:coverage` | Runs the tests with coverage. |
+| `pnpm test:ssr` | Runs the SSR import test against the built package. Run `pnpm build` first. |
 | `pnpm test:watch` | Reruns the tests on every change. |
 | `pnpm reset` | Deletes `node_modules` and the generated output. |
 
@@ -61,6 +64,13 @@ In VS Code, each command is also a task. With the recommended `actboy168.tasks` 
 - Use only JavaScript features that Baseline lists as widely available. ESLint checks the source against that list, and `tsdown.config.ts` compiles the syntax for the same browsers, so both move forward with Baseline.
 - A change to the public API updates `README.md` and `docs/index.md` in the same pull request.
 - When you add, rename, or remove a `package.json` script, update `.vscode/tasks.json` in the same change. It holds a `pnpm: <script>` task for each script a developer runs by hand, and none for `prepare` or `release`. Only the tasks of the development flow show in the status bar. Every other task sets `options.statusbar.hide`. A watch-mode script gets a second task, `pnpm: <script> (split)`, which runs it in the shared `main` terminal group, shows in the status bar in place of the plain task, and joins `pnpm: all`.
+
+### Bundle Size
+
+`.size-limit.ts` caps the size of the ESM build, minified and compressed with Brotli, without the peer dependencies. The limit is the current size, so any growth fails `pnpm size`.
+
+- When a change shrinks the package, lower the limit to the new size in the same change.
+- When a change grows it on purpose, raise the limit in the same change, and say why in the pull request.
 
 ### Dependencies
 
@@ -100,6 +110,7 @@ Reserve a `TRACK:` comment for a necessary change that something outside the rep
 - Test observable behavior rather than implementation details.
 - When asserting one exact mock call, prefer `toHaveBeenCalledExactlyOnceWith(...)`.
 - Coverage must stay at 100%. `pnpm test:coverage` fails below it.
+- The unit tests run in jsdom, which provides a `window`. `test/ssr.test.ts` checks that the package also imports and renders where there's none, as in server rendering. It loads the build, ESM and CommonJS, in Node, and renders it with `react-dom/server`. Node's own test runner runs it, so no transform stands between Node and the build.
 
 ## Commits and Pull Requests
 
@@ -132,11 +143,11 @@ Don't edit `CHANGELOG.md` or the `version` in `package.json` by hand.
 
 Before opening or updating a pull request:
 
-- run the relevant local checks: typecheck, lint, Markdown, spelling, tests, and build
+- run the relevant local checks: typecheck, lint, Markdown, spelling, tests, build, bundle size, and the SSR import test
 - update the documentation for changed behavior
 - describe the testing you did
 
-GitHub Actions runs the same checks on every push: `typecheck`, `lint`, `lint-markdown`, `lint-spelling`, `lint-commits`, `unit-tests`, `dependency-audit` (`pnpm audit`, `pnpm audit signatures`, and `pnpm dedupe --check`), and `build`. CodeQL scans the code as well.
+GitHub Actions runs the same checks on every push: `typecheck`, `lint`, `lint-markdown`, `lint-spelling`, `lint-commits`, `unit-tests`, `dependency-audit` (`pnpm audit`, `pnpm audit signatures`, and `pnpm dedupe --check`), `build`, `bundle-size` (`pnpm size`), and `ssr-tests` (`pnpm test:ssr`). CodeQL scans the code as well.
 
 ## AI-assisted Development
 

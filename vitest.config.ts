@@ -5,8 +5,9 @@ export default defineConfig({
   plugins: [react()],
   test: {
     include: ['**/*.test.{js,jsx,ts,tsx,cjs,mjs,cts,mts}'],
-    // .claude/skills links to .agents/skills, whose tests already run.
-    exclude: [...configDefaults.exclude, '.claude/**'],
+    // .claude/skills links to .agents/skills, whose tests already run. test/ holds the SSR import
+    // test, which Node's own test runner runs against the build.
+    exclude: [...configDefaults.exclude, '.claude/**', 'test/**'],
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
