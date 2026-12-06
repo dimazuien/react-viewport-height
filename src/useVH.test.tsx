@@ -9,7 +9,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { renderToString } from 'react-dom/server';
 
-import useVH from '.';
+import useVH from './useVH';
 
 const getDocumentVh = () =>
   document.documentElement.style.getPropertyValue('--vh');
