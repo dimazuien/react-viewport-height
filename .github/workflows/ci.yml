@@ -104,6 +104,28 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm build
 
+  bundle-size:
+    name: bundle-size
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm size
+
+  ssr-tests:
+    name: ssr-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm test:ssr
+
   release:
     name: release
     needs:
@@ -114,6 +136,8 @@ jobs:
       - unit-tests
       - dependency-audit
       - build
+      - bundle-size
+      - ssr-tests
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

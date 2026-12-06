@@ -124,6 +124,8 @@ export default defineConfig([
   },
   {
     files: TEST_FILES,
+    // Node's own test runner runs the SSR import test in test/.
+    ignores: ['test/**'],
     plugins: { vitest },
     rules: vitest.configs.recommended.rules,
     settings: { vitest: { typecheck: true } },

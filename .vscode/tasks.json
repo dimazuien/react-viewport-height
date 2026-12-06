@@ -63,6 +63,17 @@
       }
     },
     {
+      "label": "pnpm: size",
+      "type": "shell",
+      "command": "pnpm size",
+      "group": "test",
+      "options": {
+        "statusbar": {
+          "hide": true
+        }
+      }
+    },
+    {
       "label": "pnpm: typecheck",
       "type": "shell",
       "command": "pnpm typecheck",
@@ -166,6 +177,17 @@
       "label": "pnpm: test:coverage",
       "type": "shell",
       "command": "pnpm test:coverage",
+      "group": "test",
+      "options": {
+        "statusbar": {
+          "hide": true
+        }
+      }
+    },
+    {
+      "label": "pnpm: test:ssr",
+      "type": "shell",
+      "command": "pnpm test:ssr",
       "group": "test",
       "options": {
         "statusbar": {
