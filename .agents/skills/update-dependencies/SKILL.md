@@ -71,7 +71,7 @@ Move the repository's npm dependencies, its toolchain, and its CI actions forwar
    - Prefer holding a package over a hacky workaround. A failed major step falls back to the same-major version, and a failed minor or patch step to the newest mature version that passes. Record the reason in the plan.
    - When code depends on the hold, add a `TRACK:` comment beside that code, naming the condition that lifts it.
 
-7. **Run the check suite.** Every script the CI jobs map to: `pnpm typecheck`, `pnpm lint`, `pnpm lint:markdown`, `pnpm lint:spelling`, `pnpm test:coverage`, and `pnpm build`.
+7. **Run the check suite.** Every script the CI jobs map to: `pnpm typecheck`, `pnpm lint`, `pnpm lint:markdown`, `pnpm lint:spelling`, `pnpm test:coverage`, `pnpm build`, `pnpm size`, and `pnpm test:ssr`.
    - Then run the `dependency-audit` job's commands, which CI runs on every push: `pnpm audit`, whose severity comes from `audit.level`, `pnpm audit signatures`, and `pnpm dedupe --check`.
    - Fix failures the batch caused. Report pre-existing failures instead of fixing them silently.
    - A GitHub Actions batch runs only in CI. Say in the hand-over that the next pushed run of the workflows is its check.
