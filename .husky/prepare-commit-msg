@@ -1,7 +1,0 @@
-#!/bin/sh
-
-if [ -n "$CI" ]; then
-  exit 0
-fi
-
-exec < /dev/tty && pnpm exec cz --hook || true

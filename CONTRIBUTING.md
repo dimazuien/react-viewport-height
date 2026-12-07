@@ -114,7 +114,7 @@ Reserve a `TRACK:` comment for a necessary change that something outside the rep
 
 ### Commits
 
-Commit messages follow [Conventional Commits](https://conventionalcommits.org). The Git hooks in `.husky/` check each message with commitlint, open a Commitizen prompt in interactive shells, and run `lint-staged.config.ts` on the staged files. Expect the pre-commit hook to rewrite the files it can fix.
+Commit messages follow [Conventional Commits](https://conventionalcommits.org). The Git hooks in `.husky/` check each message with commitlint, and run `lint-staged.config.ts` on the staged files. Expect the pre-commit hook to rewrite the files it can fix.
 
 ### Versioning and Publishing
 
