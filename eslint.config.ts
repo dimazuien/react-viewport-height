@@ -16,6 +16,7 @@ import packageJson from 'eslint-plugin-package-json/experimental';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
+import testingLibrary from 'eslint-plugin-testing-library';
 import globals from 'globals';
 // TRACK: Upgrade TypeScript to 7 when typescript-eslint supports it:
 // https://github.com/typescript-eslint/typescript-eslint/issues/10940
@@ -26,6 +27,8 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
 const JS_TS_FILES = ['**/*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}'];
 const TEST_FILES = ['**/*.test.{js,jsx,ts,tsx,cjs,mjs,cts,mts}'];
 const SOURCE_FILES = ['src/**/*.{ts,tsx}'];
+
+const testingLibraryReact = testingLibrary.configs['flat/react'];
 
 export default defineConfig([
   globalIgnores(['coverage/**', 'dist/**', 'CHANGELOG.md', 'pnpm-lock.yaml']),
@@ -93,6 +96,12 @@ export default defineConfig([
   })),
   {
     files: JS_TS_FILES,
+    rules: {
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+    },
+  },
+  {
+    files: JS_TS_FILES,
     plugins: {
       react,
       'react-hooks': reactHooks as Plugin,
@@ -126,8 +135,14 @@ export default defineConfig([
     files: TEST_FILES,
     // Node's own test runner runs the SSR import test in test/.
     ignores: ['test/**'],
-    plugins: { vitest },
-    rules: vitest.configs.recommended.rules,
+    plugins: { vitest, ...testingLibraryReact.plugins },
+    rules: {
+      ...vitest.configs.recommended.rules,
+      ...testingLibraryReact.rules,
+      'testing-library/prefer-user-event': 'error',
+      'testing-library/prefer-user-event-setup': 'error',
+      'testing-library/no-test-id-queries': 'error',
+    },
     settings: { vitest: { typecheck: true } },
     languageOptions: {
       parser: tseslint.parser,
