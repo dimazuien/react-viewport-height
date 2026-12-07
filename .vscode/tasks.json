@@ -74,6 +74,17 @@
       }
     },
     {
+      "label": "pnpm: verify",
+      "type": "shell",
+      "command": "pnpm verify",
+      "group": "test",
+      "options": {
+        "statusbar": {
+          "hide": true
+        }
+      }
+    },
+    {
       "label": "pnpm: typecheck",
       "type": "shell",
       "command": "pnpm typecheck",
