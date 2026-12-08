@@ -31,6 +31,5 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
   "js/ts.tsdk.path": "node_modules/typescript/lib",
-  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
-  "vitest.configSearchPatternInclude": "vitest.config.ts"
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true
 }
