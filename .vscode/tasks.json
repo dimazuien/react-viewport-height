@@ -97,36 +97,6 @@
       }
     },
     {
-      "label": "pnpm: typecheck:watch",
-      "type": "shell",
-      "command": "pnpm typecheck:watch",
-      "isBackground": true,
-      "problemMatcher": "$tsc-watch",
-      "options": {
-        "statusbar": {
-          "hide": true
-        }
-      }
-    },
-    {
-      "label": "pnpm: typecheck:watch (split)",
-      "detail": "Run the script in a dedicated terminal group using split panes",
-      "type": "shell",
-      "command": "pnpm typecheck:watch",
-      "isBackground": true,
-      "problemMatcher": "$tsc-watch",
-      "presentation": {
-        "panel": "dedicated",
-        "group": "main",
-        "reveal": "always"
-      },
-      "options": {
-        "statusbar": {
-          "label": "$(check) pnpm: typecheck:watch"
-        }
-      }
-    },
-    {
       "label": "pnpm: lint",
       "type": "shell",
       "command": "pnpm lint",
@@ -203,48 +173,6 @@
       "options": {
         "statusbar": {
           "hide": true
-        }
-      }
-    },
-    {
-      "label": "pnpm: test:watch",
-      "type": "shell",
-      "command": "pnpm test:watch",
-      "group": "test",
-      "options": {
-        "statusbar": {
-          "hide": true
-        }
-      }
-    },
-    {
-      "label": "pnpm: test:watch (split)",
-      "detail": "Run the script in a dedicated terminal group using split panes",
-      "type": "shell",
-      "command": "pnpm test:watch",
-      "isBackground": true,
-      "group": "test",
-      "presentation": {
-        "panel": "dedicated",
-        "group": "main",
-        "reveal": "always"
-      },
-      "options": {
-        "statusbar": {
-          "label": "$(beaker) pnpm: test:watch"
-        }
-      }
-    },
-    {
-      "label": "pnpm: all",
-      "dependsOn": [
-        "pnpm: build:watch (split)",
-        "pnpm: typecheck:watch (split)",
-        "pnpm: test:watch (split)"
-      ],
-      "options": {
-        "statusbar": {
-          "label": "$(rocket) pnpm: all"
         }
       }
     }

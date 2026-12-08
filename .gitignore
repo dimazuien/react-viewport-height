@@ -4,9 +4,6 @@ node_modules
 # build
 dist
 
-# typescript
-tsconfig.tsbuildinfo
-
 # tests
 coverage
 junit.xml

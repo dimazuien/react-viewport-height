@@ -43,7 +43,6 @@ docs/index.md              # The user documentation
 | `pnpm size` | Checks the built package against its size limit. Run `pnpm build` first. |
 | `pnpm verify` | Applies the ESLint and Prettier fixes, then runs the type check, the Markdown and spelling checks, and the tests with coverage. It stops at the first failure. |
 | `pnpm typecheck` | Type-checks the repository. |
-| `pnpm typecheck:watch` | Type-checks on every change. |
 | `pnpm lint` | Runs ESLint and fixes what it can. |
 | `pnpm lint:markdown` | Lints the Markdown files. |
 | `pnpm lint:spelling` | Checks spelling with cspell. |
@@ -51,10 +50,9 @@ docs/index.md              # The user documentation
 | `pnpm test` | Runs the tests once. |
 | `pnpm test:coverage` | Runs the tests with coverage. |
 | `pnpm test:ssr` | Runs the SSR import test against the built package. Run `pnpm build` first. |
-| `pnpm test:watch` | Reruns the tests on every change. |
 | `pnpm reset` | Deletes `node_modules` and the generated output. |
 
-In VS Code, each command is also a task. With the recommended `actboy168.tasks` extension, the tasks of the development flow show as status bar buttons, and `pnpm: all` runs every watch task in split panes.
+In VS Code, each command is also a task. With the recommended `actboy168.tasks` extension, the tasks of the development flow show as status bar buttons.
 
 ## Coding Conventions
 
@@ -63,7 +61,7 @@ In VS Code, each command is also a task. With the recommended `actboy168.tasks` 
 - cspell checks spelling against the en-US dictionaries. Add a legitimate term it flags to `cspell.json`.
 - Use only JavaScript features that Baseline lists as widely available. ESLint checks the source against that list, and `tsdown.config.ts` compiles the syntax for the same browsers, so both move forward with Baseline.
 - The package's public API is its exports, its peer dependency ranges, its published files, and the behavior `docs/index.md` documents. A change to it updates `README.md` and `docs/index.md` in the same pull request, and its commit type follows [Versioning and Publishing](#versioning-and-publishing).
-- When you add, rename, or remove a `package.json` script, update `.vscode/tasks.json` in the same change. It holds a `pnpm: <script>` task for each script a developer runs by hand, and none for `prepare` or `release`. Only the tasks of the development flow show in the status bar. Every other task sets `options.statusbar.hide`. A watch-mode script gets a second task, `pnpm: <script> (split)`, which runs it in the shared `main` terminal group, shows in the status bar in place of the plain task, and joins `pnpm: all`.
+- When you add, rename, or remove a `package.json` script, update `.vscode/tasks.json` in the same change. It holds a `pnpm: <script>` task for each script a developer runs by hand, and none for `prepare` or `release`. Only the tasks of the development flow show in the status bar. Every other task sets `options.statusbar.hide`. A watch-mode script gets a second task, `pnpm: <script> (split)`, which runs it in the shared `main` terminal group and shows in the status bar in place of the plain task. Where there are two or more, `pnpm: all` runs them together.
 
 ### File Layout
 
