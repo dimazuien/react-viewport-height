@@ -1,6 +1,6 @@
 ---
 name: review-track-comments
-description: Independently audit every TRACK source comment. Re-check linked upstream work, installed fix versions, and whether unlinked items can now be fixed. Compare fresh findings with the saved `.agents/skills/review-track-comments/track-comments.md` report, and refresh that report. Flag new, removed, or materially changed findings in chat. Use when the user asks to review, audit, refresh, or check TRACK comments or their saved review, in one repository or across several.
+description: Independently audit every TRACK source comment. Re-check linked upstream work, installed fix versions, and whether unlinked items can now be fixed. Compare fresh findings with the saved `.agents/skills/review-track-comments/track-comments.md` report, and refresh that report. Flag new, removed, or materially changed findings in chat. Use when the user asks to review, audit, refresh, or check TRACK comments or their saved review, in one repository or across several. Not for moving a held package (`update-dependencies`).
 ---
 
 # Review TRACK Comments
@@ -33,7 +33,10 @@ Maintain an evidence-backed review of every `TRACK` source comment and its curre
 13. Treat a line-number-only shift within the same file as non-material and silently refresh its link. Treat a confirmed file move or rename as a relocation. Treat copies added by a split, merged occurrences, and removed occurrences as changes to the occurrence set.
 14. When identity remains ambiguous, report the possible removal and addition instead of guessing that they are the same item.
 15. Treat these as material deltas: a new or removed TRACK occurrence, a changed occurrence set, a file relocation, a changed comment block, upstream state or resolution changes, a newly identified fixing release, a resolved installed-version comparison, changed local behavior, changed evidence, or a changed verdict or recommended action. Review-date-only and line-number-only changes are not material.
-16. Refresh the report with the complete current audit, not only the deltas. Format every location as a repository-relative Markdown link to the exact source line. Keep the existing report structure stable where practical, so Git diffs remain useful. Record the review date and concise supporting URLs in the report so the next run can independently re-check them.
+16. Unless step 17 leaves the report unchanged, refresh it with the complete current audit, not only the deltas.
+    - Format every location as a repository-relative Markdown link to the exact source line.
+    - Keep the existing report structure stable where practical, so Git diffs remain useful.
+    - Record the review date and concise supporting URLs in the report, so the next run can independently re-check them.
 17. If an external lookup or local dependency inspection fails, flag the audit as incomplete. Do not overwrite a previously verified verdict with an unverified assumption. When the missing evidence could change its outcome, leave the report unchanged.
 18. Validate the changed report with Prettier, cspell, and `markdownlint-cli2`. If `markdownlint-cli2` is not installed locally, use `pnpm dlx markdownlint-cli2`.
 

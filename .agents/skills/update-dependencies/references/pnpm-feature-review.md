@@ -1,6 +1,6 @@
 # pnpm feature review
 
-Reference for step 2 of `update-dependencies`. Whenever batch 0 moves the pnpm pin, review every release between the old pin and the new one. You then propose a feature worth adopting with the bump that brings it, instead of discovering it in a retroactive audit. The range is always (old pin, new pin]. The repository adopted pnpm at 12.20.0 with the settings in `pnpm-workspace.yaml`. Releases up to 12.27.0 were reviewed on 2026-12-09. _Standing verdicts_ records the outcomes.
+Reference for step 2 of `update-dependencies`. Whenever batch 0 moves the pnpm pin, review every release between the old pin and the new one. You then propose a feature worth adopting with the bump that brings it, instead of discovering it in a retroactive audit. The range is always (old pin, new pin]. Releases up to 12.27.0 were reviewed on 2026-12-09. _Standing verdicts_ records the outcomes.
 
 ## Sources
 
@@ -22,7 +22,7 @@ Reference for step 2 of `update-dependencies`. Whenever batch 0 moves the pnpm p
 
 ## Verdicts
 
-Give every entry in the range exactly one verdict, and put the table in the batch 0 hand-off:
+Give every entry in the range exactly one verdict, and put the table in the batch 0 handoff:
 
 - **adopt** — only after the probe below passed on the pinned pnpm. Name the concrete change per surface.
 - **already in effect** — a default since some version, or a setting the repository set earlier. Name which.
@@ -49,7 +49,7 @@ Outcomes that later reviews inherit. Unless its condition changes, do not revisi
 - `minimumReleaseAgeExcludePrune`, `trustPolicyExcludePrune`, and `audit.ignorePrune` — already in effect: `pnpm-workspace.yaml` sets all three.
 - `catalog:`, `catalogMode`, `catalogPrune`, workspace package filters and `failIfNoMatch`, `injectWorkspacePackages`, `projectScopedOptionalPeers`, and `pnpm deploy` — not applicable: the repository is a single package with no workspace packages.
 - `pnpm audit deprecations` and `pnpm audit engines` as CI gates (12.24.0) — declined 2026-12-09: both exit 1 on findings in transitive packages that the repository doesn't control. Step 3's resolver script already flags deprecated direct dependencies.
-- `pnpm outdated --include-github-actions` and `pnpm update --include-github-actions` (12.22.0, 12.23.0 fixes) — later: on 2026-12-09, with every action on its newest major tag, the 12.27.0 probe listed no actions, so it could not be compared with the major-tag check in `references/toolchain.md` and the release-age quarantine. Reopen when an action has a new major.
+- `pnpm outdated --include-github-actions` and `pnpm update --include-github-actions` (12.22.0, 12.23.0 fixes) — later. On 2026-12-09, with every action on its newest major tag, the 12.27.0 probe listed no actions. So the review couldn't compare it with the major-tag check in `references/toolchain.md` and the release-age quarantine. Reopen when an action has a new major.
 - The grouped `overrides.rules` and `overrides.unused` settings (12.24.0) — keep the flat settings, which pnpm still reads.
 - Warnings for overrides that match nothing (12.23.0) and for unused `allowBuilds` permissions (12.24.0) — already in effect. Step 9 takes such a warning as evidence that an entry can go.
 - Agent skills discovered in dependencies (12.22.0) and linked by global installs (12.24.0) — not adopted: the repository keeps its skills under `.agents/skills`. Installs list `tsdown` as awaiting approval. Left unapproved, it links nothing and fails no install: a frozen install with `CI=true` passes.

@@ -11,7 +11,7 @@
 ![Code scanning](https://img.shields.io/github/actions/workflow/status/dimazuien/react-viewport-height/codeql-analysis.yml?branch=main)
 <!-- prettier-ignore-end -->
 
-A React hook that returns the size of one `vh` unit, 1% of the browser's inner window height, and keeps it up to date when the window resizes.
+A React hook that returns the size of one `vh` unit, 1% of the browser's inner window height. It keeps the value up to date when the window resizes.
 
 The package is maintained, but for new code, prefer the standard alternatives:
 

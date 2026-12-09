@@ -53,7 +53,7 @@ minimumReleaseAgeExclude:
 ### New advisories
 
 - `pnpm audit` must pass because CI runs it. Prefer bumping the direct dependency that pulls the vulnerable range. Otherwise, add an `overrides` entry pinned to the patched version. When several majors are in the graph, use `<pkg>@<major>` selectors in that entry. When the patched version is younger than the window, also add a temporary `minimumReleaseAgeExclude` entry. `pnpm audit --fix` proposes overrides. Treat its output as a draft and write the entries with comments yourself.
-- A Dependabot security pull request for the same advisory proposes a fix too. Compare it with the entry you write, and name the pull request in the hand-over.
+- A Dependabot security pull request for the same advisory proposes a fix too. Compare it with the entry you write, and name the pull request in the handoff.
 
 ## Error signatures (pnpm 12)
 

@@ -6,7 +6,7 @@ Thanks for contributing. This guide covers how to set up the project, the conven
 
 ## Project Setup
 
-You need Node.js 26 and pnpm 12. `.nvmrc` names the Node.js version, and with direnv, `.envrc` switches to it through nvm. Install pnpm with its standalone script or with `npm install --global pnpm`. Node.js no longer ships Corepack.
+You need Node.js 26 and pnpm 12. `.nvmrc` names the Node.js version, and with direnv, `.envrc` switches to it through nvm. Install pnpm with its standalone script or with `npm install --global pnpm`. Node.js doesn't ship Corepack.
 
 1. Fork and clone the repository.
 1. Run `pnpm ci` to install the dependencies.
@@ -61,7 +61,7 @@ In VS Code, each command is also a task. With the recommended `actboy168.tasks` 
 - cspell checks spelling against the en-US dictionaries. Add a legitimate term it flags to `cspell.json`.
 - Use only JavaScript features that Baseline lists as widely available. ESLint checks the source against that list, and `tsdown.config.ts` compiles the syntax for the same browsers, so both move forward with Baseline.
 - The package's public API is its exports, its peer dependency ranges, its published files, and the behavior `docs/index.md` documents. A change to it updates `README.md` and `docs/index.md` in the same pull request, and its commit type follows [Versioning and Publishing](#versioning-and-publishing).
-- When you add, rename, or remove a `package.json` script, update `.vscode/tasks.json` in the same change. It holds a `pnpm: <script>` task for each script a developer runs by hand, and none for `prepare` or `release`. Only the tasks of the development flow show in the status bar. Every other task sets `options.statusbar.hide`. A watch-mode script gets a second task, `pnpm: <script> (split)`, which runs it in the shared `main` terminal group and shows in the status bar in place of the plain task. Where there are two or more, `pnpm: all` runs them together.
+- When you add, rename, or remove a `package.json` script, update `.vscode/tasks.json` in the same change. It holds a `pnpm: <script>` task for each script a developer runs by hand, and none for `prepare` or `release`. Only the tasks of the development flow show in the status bar. Every other task sets `options.statusbar.hide`. A watch-mode script gets a second task, `pnpm: <script> (split)`. That task runs it in the shared `main` terminal group, and shows in the status bar in place of the plain task. Where there are two or more, `pnpm: all` runs them together.
 
 ### File Layout
 
@@ -99,7 +99,7 @@ Reserve a `TRACK:` comment for a necessary change that something outside the rep
 
 ### TypeScript
 
-- `strict` is on. Resolve a type error by narrowing or by making the type say what is true. Unless the assertion genuinely holds, don't reach for `!` or `as`, and when you do, leave a comment saying why.
+- `strict` is on. Resolve a type error by narrowing or by making the type say what is true. Unless the assertion genuinely holds, don't reach for `!` or `as`. When you do, leave a comment saying why.
 
 ## Testing
 
