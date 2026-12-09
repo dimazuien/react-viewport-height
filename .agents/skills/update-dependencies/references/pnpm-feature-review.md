@@ -1,6 +1,6 @@
 # pnpm feature review
 
-Reference for step 2 of `update-dependencies`. Whenever batch 0 moves the pnpm pin, review every release between the old pin and the new one. You then propose a feature worth adopting with the bump that brings it, instead of discovering it in a retroactive audit. The range is always (old pin, new pin]. The repository adopted pnpm at 12.20.0 with the settings in `pnpm-workspace.yaml`, so the first review starts after 12.20.0. _Standing verdicts_ records the outcomes.
+Reference for step 2 of `update-dependencies`. Whenever batch 0 moves the pnpm pin, review every release between the old pin and the new one. You then propose a feature worth adopting with the bump that brings it, instead of discovering it in a retroactive audit. The range is always (old pin, new pin]. The repository adopted pnpm at 12.20.0 with the settings in `pnpm-workspace.yaml`. Releases up to 12.27.0 were reviewed on 2026-12-09. _Standing verdicts_ records the outcomes.
 
 ## Sources
 
@@ -48,3 +48,11 @@ Outcomes that later reviews inherit. Unless its condition changes, do not revisi
 - `blockExoticSubdeps` — already in effect: pnpm 12 defaults to it, and `pnpm-workspace.yaml` sets it explicitly in case the default changes.
 - `minimumReleaseAgeExcludePrune`, `trustPolicyExcludePrune`, and `audit.ignorePrune` — already in effect: `pnpm-workspace.yaml` sets all three.
 - `catalog:`, `catalogMode`, `catalogPrune`, workspace package filters and `failIfNoMatch`, `injectWorkspacePackages`, `projectScopedOptionalPeers`, and `pnpm deploy` — not applicable: the repository is a single package with no workspace packages.
+- `pnpm audit deprecations` and `pnpm audit engines` as CI gates (12.24.0) — declined 2026-12-09: both exit 1 on findings in transitive packages that the repository doesn't control. Step 3's resolver script already flags deprecated direct dependencies.
+- `pnpm outdated --include-github-actions` and `pnpm update --include-github-actions` (12.22.0, 12.23.0 fixes) — later: on 2026-12-09, with every action on its newest major tag, the 12.27.0 probe listed no actions, so it could not be compared with the major-tag check in `references/toolchain.md` and the release-age quarantine. Reopen when an action has a new major.
+- The grouped `overrides.rules` and `overrides.unused` settings (12.24.0) — keep the flat settings, which pnpm still reads.
+- Warnings for overrides that match nothing (12.23.0) and for unused `allowBuilds` permissions (12.24.0) — already in effect. Step 9 takes such a warning as evidence that an entry can go.
+- Agent skills discovered in dependencies (12.22.0) and linked by global installs (12.24.0) — not adopted: the repository keeps its skills under `.agents/skills`. Installs list `tsdown` as awaiting approval. Left unapproved, it links nothing and fails no install: a frozen install with `CI=true` passes.
+- Scripts run with `/bin/sh` (12.26.0), `COPYING` counted as a license file (12.23.0), deterministic `pnpm sbom` output (12.25.0), and `pnpm test` failing without a test script (12.22.0) — already in effect. The check suite passes unchanged, and the repository has a test script.
+- `pnpm dedupe --check` skipping cached metadata (12.23.0) and dropping stale optional-peer bindings (12.25.0) — already in effect.
+- `aqua:` and `gh-release:` tool dependencies (12.26.0, 12.27.0), platform variants removed, `otp` no longer read from config files (12.23.0), `pnpm edit`, `pnpm link --hard`, `pnpm why --ranges`, `pnpm update --tag`, `referenceTime` and the `--minimum-release-age` flags, `publish --new-version`, `sideEffectsCache.key`, `supportedArchitectures.resolve` and `.fetch`, `pnpm store add`, the Cargo and Rust tools, and the `lockfile.format: v13` fixes (12.21.0–12.27.0) — not applicable (2026-12-09 review). CI installs no tool outside npm and GitHub Actions, semantic-release publishes through npm trusted publishing, no install runs offline, and the v13 format is still experimental.
