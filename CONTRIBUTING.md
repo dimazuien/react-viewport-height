@@ -116,7 +116,7 @@ Commit messages follow [Conventional Commits](https://conventionalcommits.org). 
 
 ### Versioning and Publishing
 
-Pull requests merge into `main` by rebase or squash. A squash merge of several commits takes the pull request's title as its subject, so give each pull request a Conventional Commits title.
+Pull requests merge into `main` by fast-forward, so each commit reaches `main` as it is, along with any signature it carries. When `main` has moved on, rebase the branch onto it first.
 
 [semantic-release](https://github.com/semantic-release/semantic-release) publishes a release from every push to `main` that contains a `feat`, a `fix`, or a breaking change. A `feat` makes a minor release, a `fix` a patch, and a breaking change a major one. The package goes to npm through trusted publishing, with a provenance attestation, and the notes go to `CHANGELOG.md` and the GitHub release.
 
