@@ -28,6 +28,7 @@
     "proptypes",
     "readlink",
     "shellcheck",
+    "tsdown",
     "usehooks",
     "zuien"
   ]

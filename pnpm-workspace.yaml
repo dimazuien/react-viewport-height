@@ -25,3 +25,12 @@ audit:
   level: high
   # `pnpm audit --fix` drops an ignored advisory (an `ignore` entry) once it leaves the report.
   ignorePrune: true
+
+# The agent skills that dependencies ship, each approved or denied by hand. A build decision goes in
+# `allowBuilds`: once this key exists, `pnpm approve` writes build decisions here instead.
+permissions:
+  # Denied: tsdown ships only a pointer that tells the agent to fetch the real skill from GitHub, at
+  # the release tag or else `main`. An approval would cover none of the text the agent follows.
+  # Reconsider when the package ships the skill itself.
+  tsdown:
+    skills: false
