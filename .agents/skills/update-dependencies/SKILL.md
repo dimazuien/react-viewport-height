@@ -50,6 +50,7 @@ Move the repository's npm dependencies, its toolchain, and its CI actions forwar
    - Stop and wait for the user to name the batch to run.
 
 5. **Apply the requested batch.**
+   - For a package's batch of build or language tooling, first run `pnpm build`, and copy `dist/` outside the repository, such as to the session's scratch folder. Step 8 compares the new build with it.
    - Run `pnpm update <pkg>@<version> ...` for every package in the batch.
    - In the same edit, move the matching `overrides` pins.
    - Resolve install-time policy errors before continuing.
@@ -64,6 +65,7 @@ Move the repository's npm dependencies, its toolchain, and its CI actions forwar
 
 6. **Absorb the change.**
    - For minor and major bumps, read the release notes of every package in the batch before running checks. When a release page carries only automated dependency bumps, read the package's `CHANGELOG.md` instead. Count 0.x minors as majors.
+   - For a package's batch of build or language tooling, read the release notes of a patch bump too. Note each change to the package's behavior, output, or types, for the batch's commit message.
    - Apply the required code, config, or migration changes.
    - For a package, remember that the tests can pass while the published package breaks. Its build checks the exports and type declarations with publint and arethetypeswrong. So a package's batch that touches TypeScript, the bundler, or type definitions also runs `pnpm build`.
    - When a workaround must stay because of an upstream blocker, add a `TRACK:` comment per `CONTRIBUTING.md`.
@@ -78,6 +80,8 @@ Move the repository's npm dependencies, its toolchain, and its CI actions forwar
 
 8. **Hand the batch to the user.**
    - Report the versions applied, the code and config changes, the checks that passed, anything held back with its reason, and the manual verification the batch needs. For build and language tooling, that's a look at the files `pnpm build` writes to `dist/`, a package's type declarations included. For lint and format tooling, it's a look at autofix diffs.
+   - Propose the batch's commit message. A package's batch that changes nothing the package publishes is a `chore(deps)`, which releases nothing. Where step 5 kept a copy of `dist/`, compare the new build with it to tell. When `dist/` changes, the package's output changed, so the batch is a `fix(deps)`, or a `feat(deps)` when a change adds a capability.
+   - In a `fix(deps)` or `feat(deps)` body, list each change to the package's behavior, output, or types, as a `-` item that ends with the package in backticks. A fix for a vulnerability in code the package publishes always gets an item. The release notes show only the subject, so write it as the line the package's users read. The package is used through code, so the line may name code.
    - Make sure the repository is runnable as described in _Ground rules_, then stop.
    - When the user says to proceed, stage the batch. Then offer the next one by name, listing the packages and versions it contains.
    - When they ask you to look into something, fix it, re-run the checks, and report again.
