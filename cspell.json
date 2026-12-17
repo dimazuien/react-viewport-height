@@ -30,6 +30,7 @@
     "shellcheck",
     "tsdown",
     "usehooks",
+    "wcag",
     "zuien"
   ]
 }
